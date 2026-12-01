@@ -36,28 +36,10 @@ need a browser with WebGPU and `shader-f16` (current Chrome or Edge on a
 desktop or laptop), and about 2 GB of disk and GPU memory: the first
 **Start the chatbot** downloads the model once, and the browser caches it.
 
-## Run it locally
-
-You need Node 22 or later, a browser with WebGPU and `shader-f16` (current
-Chrome or Edge), and about 2 GB of disk and GPU memory for the default model.
-
-```sh
-git clone https://github.com/beingdb/beingdb-wasm.git ../beingdb-wasm   # runtime and data; nothing to build
-npm install
-npm run link     # link beingdb-wasm's prebuilt runtime and data, and WebLLM, into vendor/
-npm run serve    # http://localhost:8010/
-```
-
-Open <http://localhost:8010/>, click **Start the chatbot**, and ask a question
-or pick a suggestion. The page is the **Rewind interview chatbot**: answers
-appear as plain chat replies. Open the ☰ menu to see the status, the model
-instructions and the log, and turn on **Show technical details on answers**
-to see, under each answer, the query the model wrote, BeingDB's verdict, any
-repairs, timings and the raw rows.
-
-`npm run build:site` builds the same page as a static site in `dist/site/`,
-which [.github/workflows/pages.yml](.github/workflows/pages.yml) publishes
-to GitHub Pages on every push to `main`.
+Ask a question or pick a suggestion. Open the ☰ menu to see the status, the
+model instructions and the log, and turn on **Show technical details on
+answers** to see, under each answer, the query the model wrote, BeingDB's
+verdict, any repairs, timings and the raw rows.
 
 The default model is `Llama-3.2-3B-Instruct-q4f16_1-MLC`, which is also the
 reference model for evaluating changes (see
@@ -67,8 +49,10 @@ Google Gemma 2 2B IT or Microsoft Phi-4 Mini Instruct (the list is
 `CHAT_MODELS` in [src/setup.js](src/setup.js)); the page remembers the choice.
 Any other WebLLM model can be chosen
 with `?model=<WebLLM id>`, which takes precedence over the picker, for example
-`?model=Qwen2.5-1.5B-Instruct-q4f16_1-MLC` on machines with less memory;
-`npm run models` lists the available ids.
+`?model=Qwen2.5-1.5B-Instruct-q4f16_1-MLC` on machines with less memory.
+
+To make a chatbot like this over your own facts, use the
+[BeingDB chatbot template](https://github.com/beingdb/beingdb-chatbot-template).
 
 ## How it works
 
@@ -119,14 +103,6 @@ WebLLM is an ordinary npm dependency. Dependabot opens a pull request for each
 new release, and the Pages workflow tests and builds it. By hand:
 `npm update @mlc-ai/web-llm && npm test`; the tests check that the default
 model still exists in the new release.
-
-## Working on BeingDB itself
-
-`npm run link` uses beingdb-wasm's committed runtime and data, so no OCaml is
-needed. To try a change to BeingDB, build beingdb-wasm from source
-(`dune build --profile release` there) and run `npm run link -- --build`. To
-change the data or its predicate declarations, see
-[the bundled REWIND dataset](https://github.com/beingdb/beingdb-wasm#the-bundled-rewind-dataset).
 
 ## Layout
 
